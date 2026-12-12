@@ -8,12 +8,9 @@ pkgbase = pika
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = pika-bin=0.2.3-1
-	conflicts = pika-bin
-	replaces = pika-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/pika/releases/download/arch-v0.2.3-1/pika-v0.2.3-linux-x86_64.tar.gz
-	sha256sums = 0266397509aa822b573db669d98a6c0a622b83dcabd814b3b5853e78e0149d06
+	source = https://github.com/delfianto/pika/releases/download/v0.2.3/pika-v0.2.3-linux-x86_64.tar.gz
+	sha256sums = 664812dd5c79422a6c0cf457030a4dd86b7e7d88b17cbd48d23a188c8a5644c7
 
 pkgname = pika

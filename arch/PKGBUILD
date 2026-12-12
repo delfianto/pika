@@ -7,13 +7,10 @@ url='https://github.com/delfianto/pika'
 license=('MIT')
 groups=('tc')
 depends=('glibc' 'libgcc')
-provides=("pika-bin=$pkgver-$pkgrel")
-conflicts=('pika-bin')
-replaces=('pika-bin')
 options=('!strip' '!debug')
 _archive="pika-v$pkgver-linux-x86_64"
-source=("$url/releases/download/arch-v$pkgver-$pkgrel/$_archive.tar.gz")
-sha256sums=('0266397509aa822b573db669d98a6c0a622b83dcabd814b3b5853e78e0149d06')
+source=("$url/releases/download/v$pkgver/$_archive.tar.gz")
+sha256sums=('664812dd5c79422a6c0cf457030a4dd86b7e7d88b17cbd48d23a188c8a5644c7')
 
 package() {
     cd "$srcdir/$_archive"
