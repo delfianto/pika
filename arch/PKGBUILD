@@ -1,5 +1,5 @@
 pkgname=pika
-pkgver=0.2.2
+pkgver=0.2.2.tc
 pkgrel=2
 pkgdesc='Non-stopping memory scanner for Wine and Proton games'
 arch=('x86_64')
