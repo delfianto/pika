@@ -1,6 +1,6 @@
 pkgname=pika
-pkgver=0.2.2.tc
-pkgrel=2
+pkgver=0.2.3
+pkgrel=1
 pkgdesc='Non-stopping memory scanner for Wine and Proton games'
 arch=('x86_64')
 url='https://github.com/delfianto/pika'
