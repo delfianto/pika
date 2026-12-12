@@ -5,6 +5,7 @@ pkgdesc='Non-stopping memory scanner for Wine and Proton games'
 arch=('x86_64')
 url='https://github.com/delfianto/pika'
 license=('MIT')
+groups=('tc')
 depends=('glibc' 'libgcc')
 provides=("pika-bin=$pkgver-$pkgrel")
 conflicts=('pika-bin')
