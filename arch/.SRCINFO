@@ -12,6 +12,6 @@ pkgbase = pika
 	options = !strip
 	options = !debug
 	source = https://github.com/delfianto/pika/releases/download/v0.2.3/pika-0.2.3.tar.gz
-	sha256sums = caff25ac2e00fcc36ca9f40e381d67e1ce98c00dcd55b28009661b78e45bfc06
+	sha256sums = 04b8bf1e90dbbc19015420e5be5a4489a5741966c8e78baaeea829dad761a645
 
 pkgname = pika
