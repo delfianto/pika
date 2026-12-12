@@ -4,7 +4,7 @@ version = "0.2.2"
 edition = "2024"
 description = "Non-stopping memory scanner for Wine/Proton games"
 license = "MIT"
-rust-version = "1.100.0"
+rust-version = "1.100.1"
 
 [[bin]]
 name = "pika"

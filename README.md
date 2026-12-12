@@ -39,10 +39,10 @@ makepkg -si
 
 ### Build from source
 
-Source builds require Rust 1.100.0 or later.
+Source builds require Rust 1.100.1 or later.
 
 ```bash
-# Requires Rust 1.100.0+ (edition 2024)
+# Requires Rust 1.100.1+ (edition 2024)
 git clone https://github.com/delfianto/pika.git
 cd pika
 
