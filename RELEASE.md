@@ -1,5 +1,3 @@
-# pika 0.2.3-1
-
 Initial proper Arch Linux package release.
 
 ## Install

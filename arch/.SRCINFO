@@ -6,11 +6,12 @@ pkgbase = pika
 	arch = x86_64
 	groups = tc
 	license = MIT
+	makedepends = cargo
 	depends = glibc
 	depends = libgcc
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/pika/releases/download/v0.2.3/pika-v0.2.3-linux-x86_64.tar.gz
-	sha256sums = 664812dd5c79422a6c0cf457030a4dd86b7e7d88b17cbd48d23a188c8a5644c7
+	source = https://github.com/delfianto/pika/releases/download/v0.2.3/pika-0.2.3.tar.gz
+	sha256sums = caff25ac2e00fcc36ca9f40e381d67e1ce98c00dcd55b28009661b78e45bfc06
 
 pkgname = pika
