@@ -539,49 +539,33 @@ sense given the context.
 
 ## Development Workflow
 
-### Prerequisites (gaming rig / dev machine)
+### Rust CLI
 
-```bash
-# Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-# Python 3.11+
-sudo apt install python3.11 python3.11-venv
-# Node 20+ (for frontend)
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
-sudo apt install nodejs
-```
+Run commands from the repository root. Use `cargo check` for quick feedback.
 
-### Build and run (dev mode)
+| Task | Command |
+| --- | --- |
+| Build for development | `just build --debug` |
+| Run `pika` in development | `just run` followed by program arguments |
+| Build with moderate optimization and incremental compilation | `just fast` |
+| Run the optimized local build | `cargo run --profile fast --bin pika -- <args>` |
+| Build for distribution with UPX | `just build` |
 
-```bash
-# 1. Build Rust scanner
-cd scanner && cargo build --release
-# Binary at: scanner/target/release/memscout
+The optional `fast` profile skips LTO and UPX. It creates separate artifacts
+under `target/fast/`. Keep `just install` on the release build.
 
-# 2. Start FastAPI backend
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-ANTHROPIC_API_KEY=sk-ant-... uvicorn app.main:app --reload --port 8000
+Keep CPU and linker flags in Cargo configuration. Switching `RUSTFLAGS`
+between commands can force a rebuild. For slow builds, start with
+`cargo build --timings` and check `sccache --show-stats` when available.
 
-# 3. Start Vue frontend
-cd frontend
-npm install
-npm run dev   # http://localhost:3000
-```
+In the shared checkout, local dev and test builds use incremental compilation.
+The 20 GiB limit applies only to `sccache`. Weekly cleanup removes
+incremental state after 7 days without writes and other intermediates after
+30 days. Avoid routine `cargo clean` calls so the next build can reuse work.
 
-### Environment variables
-
-Copy `.env.example` to `.env` in `backend/`:
-
-```env
-ANTHROPIC_API_KEY=sk-ant-...
-SCANNER_BIN_PATH=../scanner/target/release/memscout
-SCANNER_SOCKET_PATH=/tmp/memscout.sock
-MODEL=claude-sonnet-4-20250514
-MAX_TOKENS=8096
-CORS_ORIGINS=http://localhost:3000
-```
+Use `just test` for local tests and `just full-gate` for formatting, Clippy and
+tests. The current crate builds `target/debug/pika` in development. The
+`serve`, `serve-stdio` and `ps` recipes still use the release profile.
 
 ### Running from a notebook via Claude Code SSH
 
@@ -590,17 +574,6 @@ If coding from a remote machine (sofa workflow):
 2. Open Claude Code Desktop on notebook → New SSH Session → gaming rig IP
 3. Claude runs natively on the rig with full `/proc` access
 4. Alternatively: `claude mcp add` with an SSH MCP server pointing at the rig
-
-### Testing without a game running
-
-The `scanner/` crate has a `--mock` flag that spins up a mock target process with known
-values at known addresses. Use this for unit testing the scan/filter/write pipeline
-without needing a live Proton game:
-
-```bash
-./memscout --mock &
-# Now connect the backend to it — mock PID printed on startup
-```
 
 ---
 

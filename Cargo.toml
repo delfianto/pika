@@ -68,3 +68,12 @@ unnecessary_wraps = "allow"
 single_match_else = "allow"
 too_many_lines = "allow"
 items_after_statements = "allow"
+
+[profile.fast]
+inherits = "release"
+opt-level = 2
+lto = "off"
+codegen-units = 16
+incremental = true
+debug = 0
+strip = "none"

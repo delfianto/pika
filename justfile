@@ -19,7 +19,7 @@
 #   just format --apply               rustfmt write
 #   just format --check-only          rustfmt check (CI)
 #   just full-gate                    format --check-only + lint + test
-#   just build                        native release + upx
+#   just build                        release + upx
 #   just build --debug                debug cargo build (no upx)
 #   just install / just install --system
 #
@@ -67,10 +67,10 @@ default:
     @just --list
 
 # Build — one recipe, flags select mode:
-#   just build           native-CPU release + upx (default; install depends on this)
+#   just build           release + upx (default; install depends on this)
 #   just build --debug   debug profile, no upx
 # Missing upx on the release path → hard fail.
-# Native is scoped to this recipe only (not a global RUSTFLAGS export).
+# Inherit CPU and linker flags from Cargo so release artifacts can be reused.
 build *flags:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -88,7 +88,7 @@ build *flags:
         cargo build
         exit 0
     fi
-    RUSTFLAGS="-C target-cpu=native" cargo build --release
+    cargo build --release
     if ! command -v upx >/dev/null 2>&1; then
         echo "build: upx not found in PATH" >&2
         exit 1
@@ -103,9 +103,13 @@ build *flags:
         echo "compressed $path"
     done
 
-# Run the primary binary (release) with arguments
+# Build optimized binaries for local testing without LTO or UPX
+fast:
+    cargo build --profile fast
+
+# Run the primary binary with incremental development builds
 run *args:
-    cargo run --release --bin {{primary}} -- {{args}}
+    cargo run --bin {{primary}} -- {{args}}
 
 # Tests — one recipe, flags select the suite:
 #   just test                         safe unit only (test_unit)
