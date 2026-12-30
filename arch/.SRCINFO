@@ -1,6 +1,6 @@
 pkgbase = pika
 	pkgdesc = Non-stopping memory scanner for Wine and Proton games
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/delfianto/pika
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = pika
 	depends = libgcc
 	options = !strip
 	options = !debug
-	source = https://github.com/delfianto/pika/releases/download/v0.2.3/pika-0.2.3.tar.gz
-	sha256sums = 04b8bf1e90dbbc19015420e5be5a4489a5741966c8e78baaeea829dad761a645
+	source = https://github.com/delfianto/pika/releases/download/v0.2.4/pika-0.2.4.tar.gz
+	sha256sums = ca80f998190830b11b4248aefd493acb3d2f465e27bde9d0e9183c229b2a656a
 
 pkgname = pika
