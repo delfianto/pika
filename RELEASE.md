@@ -1,27 +1,15 @@
-Initial proper Arch Linux package release.
+Refresh Cargo dependencies and add CPU-specific Arch packages.
 
-## Install
+## Arch Linux packages
 
-```bash
-sudo pacman -U pika-0.2.3-1-x86_64.pkg.tar.zst
-```
+| CPU tier | Asset suffix |
+| --- | --- |
+| Baseline x86-64 | `-x86_64.pkg.tar.zst` |
+| x86-64-v3 | `-x86_64_v3.pkg.tar.zst` |
+| x86-64-v4 | `-x86_64_v4.pkg.tar.zst` |
+| AMD Zen 4 | `-znver4-x86_64_v4.pkg.tar.zst` |
+| AMD Zen 5 | `-znver5-x86_64_v4.pkg.tar.zst` |
 
-## Package
+Choose the baseline package for stock Arch with its default architecture configuration. Use `pacman -U` with the package for your configured architecture. Verify your download with `SHA256SUMS`.
 
-- Package: `pika`
-- Version: `0.2.3-1`
-- Architecture: `x86_64`
-- Installs: /usr/bin/pika
-- Package group: `tc`
-
-The package belongs to the `tc` group. To hold these locally built packages at their
-installed version, add this to `/etc/pacman.conf`:
-
-```ini
-IgnoreGroup = tc
-```
-
-## Contents
-
-- Installs the `pika` CLI to `/usr/bin`.
-- Game process inspection and launch tooling.
+[Full changelog](https://github.com/delfianto/pika/compare/v0.2.3...v0.2.4)
